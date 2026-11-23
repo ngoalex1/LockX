@@ -76,7 +76,8 @@ def checkout(client, visit_id=None, request_key=None):
 def paid(checkout_id, payment_id=None):
     with credits.database() as db:
         db.execute("BEGIN IMMEDIATE")
-        credits.grant_purchase(db, checkout_id, payment_id or str(uuid4()), 500, "USD", "MERCHANT")
+        row = db.execute("SELECT amount_cents FROM credit_checkouts WHERE id=?", (checkout_id,)).fetchone()
+        credits.grant_purchase(db, checkout_id, payment_id or str(uuid4()), row["amount_cents"], "USD", "MERCHANT")
 
 
 def inspection(owner=ALICE, status="confirmed", analysis="complete", submitted=True, created=None):
@@ -213,10 +214,10 @@ def test_sales_require_paid_canonical_records_free_grants_and_client_claims_do_n
     summary = result["summary"]
     assert {key: summary[key] for key in social.METRICS} == {
         "visits": 2, "verify_clicks": 1, "wallet_opens": 1, "checkout_starts": 2,
-        "paying_visits": 1, "payments_count": 2, "gross_sales_cents": 1000,
+        "paying_visits": 1, "payments_count": 2, "gross_sales_cents": 1700,
         "verifications_submitted": 3, "verifications_completed": 2, "verifications_matched": 1}
     assert summary["payment_conversion_rate"] == .5
-    assert result["daily"][-1]["gross_sales_cents"] == 1000
+    assert result["daily"][-1]["gross_sales_cents"] == 1700
     assert result["tracking_since"] == NOW
     assert len(result["sources"]) == len(result["campaigns"]) == 2
     assert ALICE not in json.dumps(result) and first not in json.dumps(result)
@@ -235,10 +236,10 @@ def test_utc_visit_cohort_and_later_payment_outcomes(client, clock):
         db.execute("UPDATE marketing_visits SET created=? WHERE id=?", (NOW + 1, future))
     result = social.analytics(7)
     assert result["start"] == "2026-11-07" and result["summary"]["visits"] == 1
-    assert result["summary"]["gross_sales_cents"] == 500
-    assert result["daily"][0]["gross_sales_cents"] == 500
+    assert result["summary"]["gross_sales_cents"] == 850
+    assert result["daily"][0]["gross_sales_cents"] == 850
     assert result["daily"][-1]["gross_sales_cents"] == 0
-    assert social.analytics(30)["summary"]["gross_sales_cents"] == 1000
+    assert social.analytics(30)["summary"]["gross_sales_cents"] == 1700
 
 
 def test_social_empty_history_reports_zero_and_no_invented_conversion(client, clock):

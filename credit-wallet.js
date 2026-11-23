@@ -67,7 +67,7 @@
   function pricingCards() {
     return (config?.packs || []).map(p=>`<article class="cw-pack${p.id==='regular'?' cw-pack-featured':''}">
       <p class="cw-pack-name">${esc(p.name)}</p><h3>${p.credits}<span>credits</span></h3>
-      <p class="cw-pack-price">${price(p.amount_cents)}<small>50¢ per verification</small></p>
+      <p class="cw-pack-price">${price(p.amount_cents)}<small>${p.amount_cents/p.credits}¢ per listing</small></p>
       <button type="button" class="cw-button${p.id==='regular'?'':' cw-secondary'}" data-credit-pack="${p.id}">Buy ${p.credits} credits <span aria-hidden="true">↗</span></button>
     </article>`).join('');
   }
@@ -106,7 +106,7 @@
     const header=$('#cwHeaderButton');if(header)header.textContent=label;
     document.querySelectorAll('.cw-wallet-suffix').forEach(el=>el.hidden=balance===null);
     const note=$('#ihRequestForm .ih-form-footer small');
-    if(note)note.textContent=$('#ihRequestForm')?.dataset.buyer==='true'?'1 credit (50¢) is reserved when you create the request. It is returned if declined, cancelled, or expired before submission.':'1 credit covers this item check. A completed check uses a credit even if no match is found.';
+    if(note)note.textContent=$('#ihRequestForm')?.dataset.buyer==='true'?'1 credit (85¢) is reserved when you create the request. It is returned if declined, cancelled, or expired before submission.':'1 credit covers this item check. A completed check uses a credit even if no match is found.';
   }
   function adoptSession(current) {
     const owner=current?.user?.id||null;

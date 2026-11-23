@@ -65,7 +65,7 @@
             <div class="lx-proof-photo">${pokemonCard('front','proof-first-hero').replace('viewBox="0 0 260 200"','viewBox="74 17 112 163"')}</div>
             <div class="lx-proof-mark"><div><strong>lockx</strong><span>${check} In-hand Verified</span></div>${qr()}</div>
           </figure>
-          <p class="lx-proof-price"><strong>50¢</strong><span>per check</span></p>
+          <p class="lx-proof-price"><strong>85¢</strong><span>per listing</span></p>
         </div>
         <p class="lx-proof-confidence"><strong>45%</strong><span>more buying confidence.</span></p>
         <div class="lx-proof-actions" aria-label="Choose buyer or seller verification"><a class="lx-proof-primary" href="#in-hand/buy">I’m buying</a><a class="lx-proof-secondary" href="#in-hand">I’m selling</a></div>

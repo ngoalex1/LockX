@@ -21,9 +21,9 @@ from typing import Literal
 
 log = logging.getLogger("lockx.credits")
 PACKS = {
-    "regular": {"name": "Regular", "amount_cents": 500, "credits": 10},
-    "frequent": {"name": "Frequent", "amount_cents": 1000, "credits": 20},
-    "bulk": {"name": "Bulk", "amount_cents": 2000, "credits": 40},
+    "regular": {"name": "Regular", "amount_cents": 850, "credits": 10},
+    "frequent": {"name": "Frequent", "amount_cents": 1700, "credits": 20},
+    "bulk": {"name": "Bulk", "amount_cents": 3400, "credits": 40},
 }
 
 
@@ -346,6 +346,8 @@ def create_router(authenticate):
                 if prior["pack_id"] != data.pack_id or prior["provider"] != data.provider:
                     raise HTTPException(409, "This checkout reference belongs to a different purchase")
                 checkout_id = prior["id"]
+                # A retry keeps the amount and credits quoted before a price change.
+                pack = {"amount_cents": prior["amount_cents"], "credits": prior["credits"]}
             else:
                 checkout_id = str(uuid4())
                 db.execute("""INSERT INTO credit_checkouts
