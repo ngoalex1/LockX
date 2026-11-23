@@ -83,3 +83,19 @@ body.lockx-public .lx-proof-home :is(a,summary):focus-visible{outline:3px solid 
  body.lockx-public .lx-proof-home .lx-proof-more .cw-pack-price{margin:18px 0;text-align:left}
 }
 @media(max-width:350px){body.lockx-public .lx-proof-home #lxHeroTitle{font-size:41px}body.lockx-public .lx-proof-home .lx-proof-hero,body.lockx-public .lx-proof-home .lx-proof-more,body.lockx-public .lx-proof-home .lx-proof-footer{width:calc(100% - 32px)}body.lockx-public .lx-proof-home .lx-proof-example{width:216px}body.lockx-public .lx-proof-home .lx-proof-art{min-height:280px}body.lockx-public .lx-proof-home .lx-proof-confidence{gap:9px}body.lockx-public .lx-proof-home .lx-proof-confidence>span{font-size:13px}body.lockx-public .lx-proof-home .lx-proof-footer{flex-wrap:wrap;gap:8px}}
+
+/* Approved mobile split: the buying-confidence claim leads on the left. */
+@media(max-width:760px){
+ body.lockx-public .lx-proof-home .lx-proof-hero{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"confidence intro" "actions actions" "art art" "how how";gap:28px 18px;width:calc(100% - 48px);padding:38px 0 22px}
+ body.lockx-public .lx-proof-home .lx-proof-intro{align-self:stretch;display:flex;flex-direction:column;justify-content:center;min-width:0;border-left:1px solid var(--proof-line);padding-left:18px}
+ body.lockx-public .lx-proof-home .lx-proof-intro>p{display:none}
+ body.lockx-public .lx-proof-home #lxHeroTitle{margin:0;font-size:clamp(24px,9cqw,32px);font-weight:650;line-height:1.02;letter-spacing:-.055em}
+ body.lockx-public .lx-proof-home .lx-proof-confidence{flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;min-width:0;margin:0}
+ body.lockx-public .lx-proof-home .lx-proof-confidence strong{font-size:clamp(62px,22cqw,78px);font-weight:740;line-height:.88;letter-spacing:-.065em}
+ body.lockx-public .lx-proof-home .lx-proof-confidence>span{font-size:clamp(17px,5.5cqw,20px);font-weight:650;line-height:1.08;letter-spacing:-.035em}
+ body.lockx-public .lx-proof-home .lx-proof-actions>a{min-height:48px;border-radius:14px}
+ body.lockx-public .lx-proof-home .lx-proof-art,body.lockx-public .lx-proof-home .lx-proof-how{margin-top:0}
+ body.lockx-public .lx-proof-home .lx-proof-art{flex-direction:column;justify-content:flex-start;gap:28px}
+ body.lockx-public .lx-proof-home .lx-proof-art-label{position:static;align-self:flex-start}
+}
+@media(max-width:350px){body.lockx-public .lx-proof-home .lx-proof-hero{width:calc(100% - 40px)}}
