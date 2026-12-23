@@ -103,3 +103,16 @@ body.lockx-public .lx-proof-home :is(a,summary):focus-visible{outline:3px solid 
 /* Approved Pokémon + Patek hero artwork. Intrinsic dimensions prevent layout shift. */
 body.lockx-public .lx-proof-home .lx-proof-art{min-height:0;background:none}
 body.lockx-public .lx-proof-home .lx-proof-hero-graphic{display:block;width:100%;max-width:500px;height:auto;border-radius:14px}
+
+/* Keep all three purchase packs visible together on phones. */
+@media(max-width:760px){
+ body.lockx-public .lx-proof-home #lockxPricing .cw-packs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack{display:flex;flex-direction:column;min-width:0;padding:16px 8px;border-radius:16px}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack-name{margin:0 0 14px;font-size:10px;letter-spacing:1px;line-height:1.4}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack h3{font-size:34px;line-height:1;letter-spacing:-1px}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack h3 span{margin-top:5px;font-size:11px;line-height:1.4}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack-price{min-height:62px;margin:16px 0;text-align:left;font-size:23px;line-height:1.2}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack-price small{margin-top:6px;font-size:10.5px;line-height:1.4;white-space:normal}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack .cw-button{width:100%;min-height:50px;margin-top:auto;padding:8px 4px;border-radius:999px;font-size:11px;line-height:1.35;gap:0;white-space:normal}
+ body.lockx-public .lx-proof-home #lockxPricing .cw-pack .cw-button>span{display:none}
+}
