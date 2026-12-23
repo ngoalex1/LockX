@@ -58,15 +58,7 @@
     <section id="landing" class="page landing-page lx-home lx-proof-home" aria-labelledby="lxHeroTitle">
       <section class="lx-proof-hero lx-wrap" aria-labelledby="lxHeroTitle">
         <div class="lx-proof-intro"><p>Third-party in-hand verification.</p><h1 id="lxHeroTitle">Real item.<br>Visible proof.</h1></div>
-        <div class="lx-proof-art">
-          <p class="lx-proof-art-label">Your item,<br>backed by video.</p>
-          <figure class="lx-proof-example" aria-label="Illustrative example of a LockX verified Pokémon card photo">
-            <figcaption>Illustrative example</figcaption>
-            <div class="lx-proof-photo">${pokemonCard('front','proof-first-hero').replace('viewBox="0 0 260 200"','viewBox="74 17 112 163"')}</div>
-            <div class="lx-proof-mark"><div><strong>lockx</strong><span>${check} In-hand Verified</span></div>${qr()}</div>
-          </figure>
-          <p class="lx-proof-price"><strong>$4</strong><span>per check</span></p>
-        </div>
+        <div class="lx-proof-art"><img class="lx-proof-hero-graphic" src="assets/lockx-pokemon-patek-hero.webp" width="1254" height="1254" fetchpriority="high" decoding="async" alt="Illustrative LockX verification cards showing a Patek Philippe watch and a Pokémon card, with a $4 per-check starting price"></div>
         <p class="lx-proof-confidence"><strong>45%</strong><span>more buying confidence.</span></p>
         <div class="lx-proof-actions" aria-label="Choose buyer or seller verification"><a class="lx-proof-primary" href="#in-hand/buy">I’m buying</a><a class="lx-proof-secondary" href="#in-hand">I’m selling</a></div>
         <div class="lx-proof-how" id="lxHowItWorks">

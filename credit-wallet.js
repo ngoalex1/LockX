@@ -165,7 +165,7 @@
       `<p class="cw-intro">Get a sign-in link to buy credits and use them on any device. No password needed.</p><form id="cwEmailForm"><label for="cwEmail">Email address</label><div class="cw-email-row"><input id="cwEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"><button class="cw-button" type="submit">Send sign-in link</button></div></form>`}
       <a class="cw-account-verifications" href="#in-hand/account" id="cwVerifications">Your verifications <span data-verification-unread hidden></span></a>
       <div id="cwMessage" class="cw-message" role="status" hidden></div>
-      <div class="cw-pack-picker" role="group" aria-label="Choose your credit pack">${config.packs.map(p=>`<button type="button" data-pick-pack="${p.id}" aria-pressed="${p.id===selected}"><strong>${p.credits} credits</strong><span>${price(p.amount_cents)}</span></button>`).join('')}</div>
+      <div class="cw-pack-picker" role="group" aria-label="Choose your credit pack">${config.packs.map(p=>`<button type="button" data-pick-pack="${p.id}" aria-pressed="${p.id===selected}"><strong>${p.credits} credits</strong><span>${price(p.amount_cents)}</span><small>${price(p.amount_cents/p.credits)} / check</small></button>`).join('')}</div>
       <p class="cw-selected-summary" id="cwSelectedSummary"></p>
       <div id="cwApplePay" class="cw-apple-pay" hidden></div>
       <button type="button" class="cw-button cw-paypal" id="cwPayPal" ${signed&&config.payment_ready?'':'disabled'}>PayPal or card <span aria-hidden="true">↗</span></button>
@@ -206,7 +206,7 @@
   }
   function updatePackSummary() {
     const p=pack();const el=$('#cwSelectedSummary');
-    if(el&&p)el.textContent=`${p.credits} verification credits · ${price(p.amount_cents)} USD`;
+    if(el&&p)el.textContent=`${p.credits} checks × ${price(p.amount_cents/p.credits)} = ${price(p.amount_cents)} USD`;
     document.querySelectorAll('[data-pick-pack]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.pickPack===selected)));
   }
   async function refreshWallet({force=false}={}) {

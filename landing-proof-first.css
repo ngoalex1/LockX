@@ -99,3 +99,7 @@ body.lockx-public .lx-proof-home :is(a,summary):focus-visible{outline:3px solid 
  body.lockx-public .lx-proof-home .lx-proof-art-label{position:static;align-self:flex-start}
 }
 @media(max-width:350px){body.lockx-public .lx-proof-home .lx-proof-hero{width:calc(100% - 40px)}}
+
+/* Approved Pokémon + Patek hero artwork. Intrinsic dimensions prevent layout shift. */
+body.lockx-public .lx-proof-home .lx-proof-art{min-height:0;background:none}
+body.lockx-public .lx-proof-home .lx-proof-hero-graphic{display:block;width:100%;max-width:500px;height:auto;border-radius:14px}
