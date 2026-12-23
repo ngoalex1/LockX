@@ -90,7 +90,7 @@ def create_check(client, owner="alice"):
 
 def test_exact_pack_prices_and_no_client_amount(client):
     data = client.get("/api/v1/credits/catalog").json()
-    assert [(p["amount_cents"],p["credits"]) for p in data["packs"]] == [(850,10),(1700,20),(3400,40)]
+    assert [(p["amount_cents"],p["credits"]) for p in data["packs"]] == [(4000,10),(8000,20),(16000,40)]
     assert "test-secret" not in json.dumps(data)
     assert client.post("/api/v1/credits/checkouts",headers={"Authorization":"Bearer alice"},
         json={"pack_id":"regular","request_key":str(uuid4()),"amount_cents":1}).status_code == 422
@@ -342,7 +342,7 @@ def test_capture_event_does_not_also_grant_hosted_link_purchase(client,monkeypat
     assert balance(client)==10
 
 
-@pytest.mark.parametrize("pack,amount,credit_count", [("regular","8.50",10),("frequent","17.00",20),("bulk","34.00",40)])
+@pytest.mark.parametrize("pack,amount,credit_count", [("regular","40.00",10),("frequent","80.00",20),("bulk","160.00",40)])
 def test_link_creation_uses_server_pack_and_stable_request_id(client,monkeypatch,pack,amount,credit_count):
     calls=[]
     def provider(method,path,**kwargs):
@@ -470,7 +470,7 @@ def test_wallet_order_creation_uses_server_owned_bulk_pack_and_stable_request_id
     order=calls[0][2]["body"]
     unit=order["purchase_units"][0]
     assert order["intent"]=="CAPTURE"
-    assert unit["amount"]=={"currency_code":"USD","value":"34.00"}
+    assert unit["amount"]=={"currency_code":"USD","value":"160.00"}
     assert unit["payee"]=={"merchant_id":"MERCHANT"}
     assert unit["custom_id"]==unit["reference_id"]==result["id"]
     assert calls[0][2]["request_id"]==result["id"]
@@ -479,11 +479,12 @@ def test_wallet_order_creation_uses_server_owned_bulk_pack_and_stable_request_id
     else:
         assert order["payment_source"]=={"google_pay":{"attributes":{"verification":{"method":"SCA_WHEN_REQUIRED"}}}}
     assert result["paypal_order_id"]=="ORDER123456789" and result["payment_url"] is None
-    assert result["credits"]==40 and result["amount_cents"]==3400
+    assert result["credits"]==40 and result["amount_cents"]==16000
 
 
 @pytest.mark.parametrize("provider_name", ["paypal_link", "apple_pay", "google_pay"])
-def test_retry_before_provider_creation_keeps_saved_price(client, monkeypatch, provider_name):
+@pytest.mark.parametrize("saved_cents,saved_amount", [(500, "5.00"), (850, "8.50")])
+def test_retry_before_provider_creation_keeps_saved_price(client, monkeypatch, provider_name, saved_cents, saved_amount):
     monkeypatch.setenv("PAYPAL_APPLE_PAY_ENABLED", "1")
     monkeypatch.setenv("PAYPAL_GOOGLE_PAY_MERCHANT_ID", "test-google-merchant")
     identifier, request_key = str(uuid4()), str(uuid4())
@@ -491,8 +492,8 @@ def test_retry_before_provider_creation_keeps_saved_price(client, monkeypatch, p
         credits.wallet(db, "alice")
         db.execute("""INSERT INTO credit_checkouts
             (id,owner_id,pack_id,amount_cents,credits,provider,status,created,request_key)
-            VALUES (?,'alice','regular',500,10,?,'creating',?,?)""",
-            (identifier, provider_name, time.time(), request_key))
+            VALUES (?,'alice','regular',?,10,?,'creating',?,?)""",
+            (identifier, saved_cents, provider_name, time.time(), request_key))
     calls = []
     def provider(method, path, **kwargs):
         calls.append(kwargs["body"])
@@ -502,11 +503,11 @@ def test_retry_before_provider_creation_keeps_saved_price(client, monkeypatch, p
     response = client.post("/api/v1/credits/checkouts", headers={"Authorization": "Bearer alice"},
         json={"pack_id": "regular", "provider": provider_name, "request_key": request_key})
     assert response.status_code == 201, response.text
-    assert response.json()["amount_cents"] == 500
+    assert response.json()["amount_cents"] == saved_cents
     assert response.json()["credits"] == 10
     body = calls[0]
     amount = body["line_items"][0]["unit_amount"] if provider_name == "paypal_link" else body["purchase_units"][0]["amount"]
-    assert amount == {"currency_code": "USD", "value": "5.00"}
+    assert amount == {"currency_code": "USD", "value": saved_amount}
     assert balance(client)==0
 
 

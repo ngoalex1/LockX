@@ -21,9 +21,9 @@ from typing import Literal
 
 log = logging.getLogger("lockx.credits")
 PACKS = {
-    "regular": {"name": "Regular", "amount_cents": 850, "credits": 10},
-    "frequent": {"name": "Frequent", "amount_cents": 1700, "credits": 20},
-    "bulk": {"name": "Bulk", "amount_cents": 3400, "credits": 40},
+    "regular": {"name": "Regular", "amount_cents": 4000, "credits": 10},
+    "frequent": {"name": "Frequent", "amount_cents": 8000, "credits": 20},
+    "bulk": {"name": "Bulk", "amount_cents": 16000, "credits": 40},
 }
 
 

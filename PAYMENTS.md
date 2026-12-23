@@ -1,6 +1,6 @@
 # LockX verification credits
 
-One item verification costs one credit, including up to four selected photos and one 10-second recording. The packs are $8.50/10 credits, $17/20 credits, and $34/40 credits. All packs cost 85 cents per listing. There is no subscription or automatic renewal. New $1/2-credit checkouts are retired; existing purchases and their refund records retain their original amounts and credits.
+One item verification costs one credit, including up to four selected photos and one 10-second recording. The packs are $40/10 credits, $80/20 credits, and $160/40 credits. Every new check costs $4 USD. There is no subscription or automatic renewal. New $1/2-credit checkouts are retired; existing purchases and their refund records retain their original amounts and credits.
 
 ## Implementation
 
@@ -40,7 +40,7 @@ Supabase passwordless email uses the existing auth project. Enable production SM
 ## Release checks
 
 1. Actual Sandbox purchases of the original $1/$5/$10 packs passed signed completion and deduplication checks. Real Sandbox refunds reversed all purchased credits through the authenticated refund-recovery path. The isolated test service and resources were removed.
-2. New purchases offer $8.50/$17/$34 for 10/20/40 credits. Saved checkouts retain their quoted amount and credit count, including retries that have not yet created a provider resource. Automated tests verify all three server-owned checkout amounts, reject new $1 checkouts, and preserve historical payment/refund reconciliation. The 85-cent packs have automated provider-mocked amount checks; no live funds were spent to test this price change.
+2. New purchases offer $40/$80/$160 for 10/20/40 credits. Saved checkouts retain their quoted amount and credit count, including retries that have not yet created a provider resource. Automated tests verify all three server-owned checkout amounts, reject new $1 checkouts, and preserve historical payment/refund reconciliation. The $4-per-check packs have automated provider-mocked amount checks, including saved checkout retries from the earlier 50-cent and 85-cent prices; no live funds were spent to test this price change.
 3. Resend SMTP delivery and cross-device passwordless wallet access were verified. The paid rollout is enabled at the user's request and uses the existing persistent Railway volume.
 4. A real hosted Apple Pay purchase completed and granted its credits. The new direct Apple Pay button has provider-mocked flow checks; complete a customer-authorized eligible-device purchase to verify its live payment sheet and capture end to end. Never use return URL values as payment proof.
 5. Google Pay remains unavailable pending PayPal provisioning and Google production merchant/domain approval. Its code stays hidden until configured.
