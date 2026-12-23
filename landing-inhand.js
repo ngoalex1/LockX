@@ -58,7 +58,7 @@
     <section id="landing" class="page landing-page lx-home lx-proof-home" aria-labelledby="lxHeroTitle">
       <section class="lx-proof-hero lx-wrap" aria-labelledby="lxHeroTitle">
         <div class="lx-proof-intro"><p>Third-party in-hand verification.</p><h1 id="lxHeroTitle">Real item.<br>Visible proof.</h1></div>
-        <div class="lx-proof-art"><img class="lx-proof-hero-graphic" src="assets/lockx-pokemon-patek-hero.webp" width="1254" height="1254" fetchpriority="high" decoding="async" alt="Illustrative LockX verification cards showing a Patek Philippe watch and a Pokémon card, with a $4 per-check starting price"></div>
+        <div class="lx-proof-art"><img class="lx-proof-hero-graphic" src="assets/lockx-pokemon-patek-hero.webp" width="1254" height="1254" fetchpriority="high" decoding="async" alt="Illustrative LockX verification cards showing a Patek Philippe watch and a Pokémon card"></div>
         <p class="lx-proof-confidence"><strong>45%</strong><span>more buying confidence.</span></p>
         <div class="lx-proof-actions" aria-label="Choose buyer or seller verification"><a class="lx-proof-primary" href="#in-hand/buy">I’m buying</a><a class="lx-proof-secondary" href="#in-hand">I’m selling</a></div>
         <div class="lx-proof-how" id="lxHowItWorks">
