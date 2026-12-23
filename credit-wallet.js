@@ -106,7 +106,7 @@
     const header=$('#cwHeaderButton');if(header)header.textContent=label;
     document.querySelectorAll('.cw-wallet-suffix').forEach(el=>el.hidden=balance===null);
     const note=$('#ihRequestForm .ih-form-footer small');
-    if(note)note.textContent=$('#ihRequestForm')?.dataset.buyer==='true'?'1 credit ($4) is reserved when you create the request. It is returned if declined, cancelled, or expired before submission.':'1 credit covers this item check. A completed check uses a credit even if no match is found.';
+    if(note)note.textContent=$('#ihRequestForm')?.dataset.buyer==='true'?'1 credit is reserved when you create the request. It is returned if declined, cancelled, or expired before submission.':'1 credit covers this item check. A completed check uses a credit even if no match is found.';
   }
   function adoptSession(current) {
     const owner=current?.user?.id||null;

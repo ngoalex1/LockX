@@ -214,10 +214,10 @@ def test_sales_require_paid_canonical_records_free_grants_and_client_claims_do_n
     summary = result["summary"]
     assert {key: summary[key] for key in social.METRICS} == {
         "visits": 2, "verify_clicks": 1, "wallet_opens": 1, "checkout_starts": 2,
-        "paying_visits": 1, "payments_count": 2, "gross_sales_cents": 8000,
+        "paying_visits": 1, "payments_count": 2, "gross_sales_cents": 4000,
         "verifications_submitted": 3, "verifications_completed": 2, "verifications_matched": 1}
     assert summary["payment_conversion_rate"] == .5
-    assert result["daily"][-1]["gross_sales_cents"] == 8000
+    assert result["daily"][-1]["gross_sales_cents"] == 4000
     assert result["tracking_since"] == NOW
     assert len(result["sources"]) == len(result["campaigns"]) == 2
     assert ALICE not in json.dumps(result) and first not in json.dumps(result)
@@ -236,10 +236,10 @@ def test_utc_visit_cohort_and_later_payment_outcomes(client, clock):
         db.execute("UPDATE marketing_visits SET created=? WHERE id=?", (NOW + 1, future))
     result = social.analytics(7)
     assert result["start"] == "2026-11-07" and result["summary"]["visits"] == 1
-    assert result["summary"]["gross_sales_cents"] == 4000
-    assert result["daily"][0]["gross_sales_cents"] == 4000
+    assert result["summary"]["gross_sales_cents"] == 2000
+    assert result["daily"][0]["gross_sales_cents"] == 2000
     assert result["daily"][-1]["gross_sales_cents"] == 0
-    assert social.analytics(30)["summary"]["gross_sales_cents"] == 8000
+    assert social.analytics(30)["summary"]["gross_sales_cents"] == 4000
 
 
 def test_social_empty_history_reports_zero_and_no_invented_conversion(client, clock):

@@ -90,7 +90,7 @@ def create_check(client, owner="alice"):
 
 def test_exact_pack_prices_and_no_client_amount(client):
     data = client.get("/api/v1/credits/catalog").json()
-    assert [(p["amount_cents"],p["credits"]) for p in data["packs"]] == [(4000,10),(8000,20),(16000,40)]
+    assert [(p["amount_cents"],p["credits"]) for p in data["packs"]] == [(2000,5),(7000,20),(15000,50)]
     assert "test-secret" not in json.dumps(data)
     assert client.post("/api/v1/credits/checkouts",headers={"Authorization":"Bearer alice"},
         json={"pack_id":"regular","request_key":str(uuid4()),"amount_cents":1}).status_code == 422
@@ -342,7 +342,7 @@ def test_capture_event_does_not_also_grant_hosted_link_purchase(client,monkeypat
     assert balance(client)==10
 
 
-@pytest.mark.parametrize("pack,amount,credit_count", [("regular","40.00",10),("frequent","80.00",20),("bulk","160.00",40)])
+@pytest.mark.parametrize("pack,amount,credit_count", [("regular","20.00",5),("frequent","70.00",20),("bulk","150.00",50)])
 def test_link_creation_uses_server_pack_and_stable_request_id(client,monkeypatch,pack,amount,credit_count):
     calls=[]
     def provider(method,path,**kwargs):
@@ -470,7 +470,7 @@ def test_wallet_order_creation_uses_server_owned_bulk_pack_and_stable_request_id
     order=calls[0][2]["body"]
     unit=order["purchase_units"][0]
     assert order["intent"]=="CAPTURE"
-    assert unit["amount"]=={"currency_code":"USD","value":"160.00"}
+    assert unit["amount"]=={"currency_code":"USD","value":"150.00"}
     assert unit["payee"]=={"merchant_id":"MERCHANT"}
     assert unit["custom_id"]==unit["reference_id"]==result["id"]
     assert calls[0][2]["request_id"]==result["id"]
@@ -479,7 +479,7 @@ def test_wallet_order_creation_uses_server_owned_bulk_pack_and_stable_request_id
     else:
         assert order["payment_source"]=={"google_pay":{"attributes":{"verification":{"method":"SCA_WHEN_REQUIRED"}}}}
     assert result["paypal_order_id"]=="ORDER123456789" and result["payment_url"] is None
-    assert result["credits"]==40 and result["amount_cents"]==16000
+    assert result["credits"]==50 and result["amount_cents"]==15000
 
 
 @pytest.mark.parametrize("provider_name", ["paypal_link", "apple_pay", "google_pay"])
